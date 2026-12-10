@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pan de Barrio · Menú</title>
+<meta name="claude:search" content="Menú digital de demostración para una hamburguesería ficticia, pensado para abrirse con el código QR de la mesa. El platillo estrella se ve en 3D, se puede girar y muestra su tamaño real, con la sesión de fotos del escaneo. Tiene categorías, buscador, porciones, precios en pesos y cambio a inglés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: antojo directo, de barrio, cálido pero claro como menú de mostrador
+   IDEA: el letrero pintado a mano de una hamburguesería y su papel de envoltura
+   PICTURE: la hamburguesa escaneada en 3D, grande, girando sobre el rojo del local
+   COLOUR and TYPE: rojo jitomate de fondo, amarillo ajonjolí de acento, tinta café oscuro; Anton + Figtree
+   LAYOUT: cabecera roja a todo lo ancho con el 3D, menú en una columna clara tipo carta, precios colgando a la derecha */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf2,#17110d);--ink:light-dark(#2a1a12,#f6ece2);--mut:light-dark(#7a6253,#b9a493);--line:light-dark(#eadcca,#3a2b22);--card:light-dark(#fff,#211812);--red:#c8341f;--yel:#ffc93c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.nw{white-space:nowrap}.demo{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff8ee}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.04em}
+.lang{display:flex;border:2px solid #fff8ee;border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:#fff8ee;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:800}
+.lang button[aria-pressed=true]{background:#fff8ee;color:var(--red)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:center;margin-top:18px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{max-width:30em;margin:12px 0 0;font-size:17px}
+.price{display:inline-block;margin-top:16px;background:var(--yel);color:#2a1a12;font-weight:800;font-size:22px;padding:6px 14px;border-radius:6px}
+.stage{position:relative;height:clamp(320px,46vw,460px);border-radius:16px;background:radial-gradient(circle at 50% 70%,#e0553c 0%,#b02a17 70%)}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+.hs{background:#2a1a12;color:#fff;border:0;border-radius:999px;padding:4px 10px;font:700 13px Figtree,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #0005}
+.hs[hidden]{display:none}
+.tools{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tools button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:800;cursor:pointer;background:#fff8ee;color:#2a1a12;box-shadow:0 2px 10px #0003}
+.tools button.on{background:var(--yel)}
+.hint{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:13px;opacity:.85}
+.arnote{margin-top:10px;font-size:14px;background:#0003;padding:10px 12px;border-radius:8px}
+.arnote[hidden]{display:none}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid>.copy{order:2}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="bar"><span class="logo">PAN DE BARRIO</span>
+   <div class="lang" role="group" aria-label="Idioma"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div></div>
+  <div class="hgrid">
+   <div class="copy">
+    <h1 data-t="star">La Clásica de la casa</h1>
+    <p data-t="starDesc">Carne de res a la parrilla, queso amarillo, lechuga, cebolla morada y aderezo de la casa en pan con ajonjolí. Gírala con el dedo y mira su tamaño real antes de pedir.</p>
+    <span class="price">$145</span> <span data-t="portion" style="margin-left:8px">Porción: 1 hamburguesa, 180 g de carne</span>
+    <p class="demo" style="color:#ffe9d6" data-t="demo">Restaurante ficticio de demostración. Precios de ejemplo, IVA incluido.</p>
+   </div>
+   <div class="stage">
+    <model-viewer id="mv" alt="Hamburguesa escaneada en 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="30deg 70deg 0.38m" min-camera-orbit="auto 10deg 0.18m" max-camera-orbit="auto 95deg 0.6m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
+     <button slot="hotspot-w" class="hs" data-position="0 0.004 0.074" data-normal="0 0 1" hidden>13 cm ⟷</button>
+     <button slot="hotspot-h" class="hs" data-position="0.07 0.035 0" data-normal="1 0 0" hidden>7 cm ↕</button>
+     <button slot="ar-button" style="display:none"></button>
+    </model-viewer>
+    <span class="hint" data-t="hint">Arrastra para girar · pellizca para acercar</span>
+    <div class="tools">
+     <button id="bSize" aria-pressed="false" data-t="size">Ver tamaño real</button>
+     <button id="bAr" data-t="ar">Verla en mi mesa</button>
+    </div>
+   </div>
+  </div>
+  <p class="arnote" id="arnote" hidden data-t="arNo">La vista con cámara se activa en el sitio publicado en el dominio del restaurante (iPhone y Android). En esta vista previa el navegador no permite usar la cámara.</p>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px)}
+.cats{display:flex;gap:6px;overflow-x:auto;flex:1}
+.cats a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;padding:10px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+.cats a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:0 1 220px;min-height:44px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+@media(max-width:600px){.nav .in{flex-wrap:wrap}.search{flex:1 1 100%}}
+</style>
+<nav class="nav"><div class="in"><div class="cats" id="cats"></div><input class="search" id="q" type="search" aria-label="Buscar" placeholder="Buscar…"></div></nav>
+
+<style>
+.menu{max-width:860px;margin:0 auto}
+.sec{margin-top:8px;scroll-margin-top:80px}
+.sec h2{font-size:clamp(30px,4vw,40px);color:var(--red);margin:28px 0 4px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.it h3{font-family:Figtree,sans-serif;font-weight:800;font-size:18px;letter-spacing:0}
+.it p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.it .pr{font-weight:800;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--line)}
+.tag.s{background:var(--yel);color:#2a1a12}.tag.r{background:var(--red);color:#fff}
+.it button{grid-column:1;justify-self:start;margin-top:8px;border:2px solid var(--red);color:var(--red);background:none;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:800;cursor:pointer}
+.none{padding:24px 0;color:var(--mut)}
+</style>
+<main class="band" style="padding-top:8px"><div class="menu" id="menu"></div>
+ <p class="demo" style="max-width:860px;margin:18px auto 0" data-t="legal">Precios en pesos mexicanos con IVA incluido. Platillos y precios de ejemplo para la demostración.</p></main>
+
+<style>
+.how{background:var(--card);border-top:6px solid var(--yel)}
+.how h2{font-size:clamp(30px,4vw,44px)}
+.how>.wrap>p{max-width:44em}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 12px;margin-top:16px}
+.strip figure{flex:0 0 clamp(150px,22vw,210px);margin:0;scroll-snap-align:start;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.strip img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.strip figcaption{font-size:12px;color:#7a6253;padding:4px 10px 8px}
+.sbtn{display:flex;gap:8px;justify-content:flex-end}
+.sbtn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.steps div{border-top:3px solid var(--ink);padding-top:10px}
+.steps b{font-family:Anton,sans-serif;font-size:22px;font-weight:400;display:block}
+.tex{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;margin-top:26px}
+.tex img{width:100%;border-radius:8px;display:block}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.tex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how" id="como">
+ <div class="wrap">
+  <h2 data-t="howT">Así se hizo la hamburguesa en 3D</h2>
+  <p data-t="howP">Un escáner rodea el platillo y toma fotos desde todos los ángulos. Un programa une esas fotos en un modelo 3D con la textura real de la comida. Estas son 16 vistas de referencia del escaneo:</p>
+  <div class="sbtn"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+  <div class="strip" id="strip"></div>
+  <div class="steps">
+   <div><b data-t="s1">1 · Fotografiar</b><span data-t="s1p">Decenas de fotos alrededor del plato, con luz pareja y sin reflejos.</span></div>
+   <div><b data-t="s2">2 · Reconstruir</b><span data-t="s2p">El software calcula la forma y "pinta" el modelo con las mismas fotos.</span></div>
+   <div><b data-t="s3">3 · Publicar</b><span data-t="s3p">Se aligera el modelo (este pesa 1 MB) y se sube al menú del QR.</span></div>
+  </div>
+  <div class="tex"><img src="fotos/textura.jpg" alt="Textura desplegada del escaneo" loading="lazy">
+   <p data-t="texP">Esta es la "piel" del modelo: las fotos del platillo desplegadas como un mapa. El visor la envuelve sobre la forma 3D.</p></div>
+  <p class="demo" style="margin-top:24px">Modelo 3D y vistas: hamburger_049 del conjunto OmniObject3D (Wu et al., CVPR 2023), licencia CC BY 4.0, convertido a GLB para web.</p>
+ </div>
+</section>
+
+<script src="modelo.js"></script>
+<script>
+{
+const T={es:{star:'La Clásica de la casa',starDesc:'Carne de res a la parrilla, queso amarillo, lechuga, cebolla morada y aderezo de la casa en pan con ajonjolí. Gírala con el dedo y mira su tamaño real antes de pedir.',portion:'Porción: 1 hamburguesa, 180 g de carne',demo:'Restaurante ficticio de demostración. Precios de ejemplo, IVA incluido.',hint:'Arrastra para girar · pellizca para acercar',size:'Ver tamaño real',sizeOff:'Ocultar medidas',ar:'Verla en mi mesa',arNo:'La vista con cámara se activa en el sitio publicado en el dominio del restaurante (iPhone y Android). En esta vista previa el navegador no permite usar la cámara.',search:'Buscar…',see3d:'Ver en 3D',none:'No encontramos ese platillo.',legal:'Precios en pesos mexicanos con IVA incluido. Platillos y precios de ejemplo para la demostración.',howT:'Así se hizo la hamburguesa en 3D',howP:'Un escáner rodea el platillo y toma fotos desde todos los ángulos. Un programa une esas fotos en un modelo 3D con la textura real de la comida. Estas son 16 vistas de referencia del escaneo:',s1:'1 · Fotografiar',s1p:'Decenas de fotos alrededor del plato, con luz pareja y sin reflejos.',s2:'2 · Reconstruir',s2p:'El software calcula la forma y "pinta" el modelo con las mismas fotos.',s3:'3 · Publicar',s3p:'Se aligera el modelo (este pesa 1 MB) y se sube al menú del QR.',texP:'Esta es la "piel" del modelo: las fotos del platillo desplegadas como un mapa. El visor la envuelve sobre la forma 3D.',view:'Vista',star3:'En 3D',spicy:'Picante',veg:'Vegetariano',fav:'Favorito'},
+en:{star:'The House Classic',starDesc:'Grilled beef patty, American cheese, lettuce, red onion and house sauce on a sesame bun. Spin it with your finger and see its real size before you order.',portion:'Portion: 1 burger, 180 g patty',demo:'Fictional demo restaurant. Sample prices, tax included.',hint:'Drag to spin · pinch to zoom',size:'Show real size',sizeOff:'Hide size',ar:'See it on my table',arNo:'The camera view turns on in the version published on the restaurant\'s own domain (iPhone and Android). This preview\'s browser does not allow camera access.',search:'Search…',see3d:'View in 3D',none:'No dish matches that search.',legal:'Prices in Mexican pesos, tax included. Sample dishes and prices for this demo.',howT:'How the 3D burger was made',howP:'A scanner circles the dish and takes photos from every angle. Software stitches them into a 3D model with the food\'s real texture. These are 16 reference views of the scan:',s1:'1 · Photograph',s1p:'Dozens of photos around the plate, with even light and no glare.',s2:'2 · Rebuild',s2p:'Software works out the shape and "paints" it with the same photos.',s3:'3 · Publish',s3p:'The model is slimmed down (this one is 1 MB) and added to the QR menu.',texP:'This is the model\'s "skin": the dish\'s photos unfolded like a map. The viewer wraps it around the 3D shape.',view:'View',star3:'In 3D',spicy:'Spicy',veg:'Vegetarian',fav:'Favorite'}};
+
+const M=[
+{id:'burgers',es:'Hamburguesas',en:'Burgers',items:[
+ {es:['La Clásica de la casa','Res a la parrilla, queso amarillo, lechuga, cebolla morada, aderezo de la casa.'],en:['The House Classic','Grilled beef, American cheese, lettuce, red onion, house sauce.'],p:145,g:'180 g',t:['fav'],d3:1},
+ {es:['Doble Barrio','Dos carnes, doble queso, tocino y pepinillos.'],en:['Double Barrio','Two patties, double cheese, bacon and pickles.'],p:189,g:'2 × 150 g',t:[]},
+ {es:['La Chipotlera','Res, queso manchego, aguacate y mayonesa de chipotle.'],en:['Chipotle Burger','Beef, manchego cheese, avocado and chipotle mayo.'],p:165,g:'180 g',t:['spicy']},
+ {es:['Portobello','Hongo portobello asado, queso de cabra y arúgula.'],en:['Portobello','Grilled portobello, goat cheese and arugula.'],p:149,g:'1 hongo grande',t:['veg']},
+ {es:['Pollo crujiente','Pechuga empanizada, ensalada de col y salsa de miel.'],en:['Crispy Chicken','Breaded chicken breast, coleslaw and honey sauce.'],p:155,g:'170 g',t:[]}]},
+{id:'sides',es:'Papas y entradas',en:'Fries & sides',items:[
+ {es:['Papas de la casa','Papas gajo con sal de chile y limón.'],en:['House fries','Potato wedges with chili-lime salt.'],p:65,g:'250 g',t:['veg']},
+ {es:['Papas con queso y tocino','Bañadas en queso cheddar y tocino picado.'],en:['Cheese & bacon fries','Covered in cheddar and chopped bacon.'],p:95,g:'300 g',t:['fav']},
+ {es:['Aros de cebolla','Empanizados, con aderezo ranch.'],en:['Onion rings','Breaded, with ranch dip.'],p:75,g:'10 piezas',t:['veg']},
+ {es:['Alitas BBQ','Alitas a la parrilla con salsa BBQ ahumada.'],en:['BBQ wings','Grilled wings with smoky BBQ sauce.'],p:139,g:'8 piezas',t:['spicy']}]},
+{id:'drinks',es:'Bebidas',en:'Drinks',items:[
+ {es:['Agua fresca del día','Pregunta el sabor de hoy.'],en:['Agua fresca of the day','Ask for today\'s flavor.'],p:45,g:'500 ml',t:[]},
+ {es:['Refresco','Varios sabores.'],en:['Soda','Several flavors.'],p:40,g:'355 ml',t:[]},
+ {es:['Malteada de vainilla','Helado de vainilla y crema batida.'],en:['Vanilla shake','Vanilla ice cream and whipped cream.'],p:85,g:'450 ml',t:['fav']},
+ {es:['Cerveza artesanal','Clara u oscura.'],en:['Craft beer','Light or dark.'],p:79,g:'355 ml',t:[]}]},
+{id:'desserts',es:'Postres',en:'Desserts',items:[
+ {es:['Brownie con helado','Brownie tibio de chocolate con bola de vainilla.'],en:['Brownie à la mode','Warm chocolate brownie with a scoop of vanilla.'],p:79,g:'1 pieza',t:['veg']},
+ {es:['Pay de limón','Receta de la casa.'],en:['Key lime pie','House recipe.'],p:65,g:'1 rebanada',t:['veg']}]}];
+
+let L='es';try{L=localStorage.getItem('pdb-lang')||'es'}catch(e){}
+const $=s=>document.querySelector(s);
+function fill(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(n=>{const k=n.dataset.t;if(k==='size'&&n.getAttribute('aria-pressed')==='true')n.textContent=T[L].sizeOff;else if(T[L][k])n.textContent=T[L][k]});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ $('#q').placeholder=T[L].search;$('#q').setAttribute('aria-label',T[L].search);
+ $('#cats').innerHTML=M.map((c,i)=>`<a href="#${c.id}" class="${i?'':'on'}">${c[L]}</a>`).join('');
+ render();
+ $('#strip').innerHTML=Array.from({length:16},(_,i)=>`<figure><img src="fotos/vista-${String(i).padStart(3,'0')}.webp" alt="${T[L].view} ${i+1}" loading="lazy" width="210" height="210"><figcaption>${T[L].view} ${i+1} / 16</figcaption></figure>`).join('');
+}
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function render(){
+ const q=norm($('#q').value.trim());let n=0;
+ const html=M.map(c=>{const its=c.items.filter(it=>!q||norm(it[L].join(' ')).includes(q));n+=its.length;if(!its.length)return'';
+  return `<section class="sec" id="${c.id}"><h2>${c[L]}</h2>${its.map(it=>`<div class="it"><div><h3>${it[L][0]}</h3><p>${it[L][1]} · <span class="nw">${it.g}</span></p>
+  <div class="tags">${it.d3?`<span class="tag s">${T[L].star3}</span>`:''}${it.t.map(t=>`<span class="tag ${t==='spicy'?'r':''}">${T[L][t]}</span>`).join('')}</div></div>
+  <div class="pr">$${it.p}</div>${it.d3?`<button data-go3d>${T[L].see3d}</button>`:''}</div>`).join('')}</section>`}).join('');
+ $('#menu').innerHTML=n?html:`<p class="none">${T[L].none}</p>`;
+}
+const mv=$('#mv');
+try{if(window.HAMBURGUESA_GLB){const bin=Uint8Array.from(atob(window.HAMBURGUESA_GLB),c=>c.charCodeAt(0));mv.src=URL.createObjectURL(new Blob([bin],{type:'model/gltf-binary'}))}else mv.src='hamburguesa.glb'}catch(e){mv.src='hamburguesa.glb'}
+$('#bSize').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);b.textContent=on?T[L].sizeOff:T[L].size;
+ mv.querySelectorAll('.hs').forEach(h=>h.hidden=!on);if(on){mv.autoRotate=false;mv.cameraOrbit='20deg 75deg 0.34m'}else mv.autoRotate=true});
+$('#bAr').addEventListener('click',()=>{if(mv.canActivateAR){mv.activateAR()}else{$('#arnote').hidden=false}});
+document.addEventListener('click',e=>{
+ const l=e.target.closest('[data-lang]');if(l){L=l.dataset.lang;try{localStorage.setItem('pdb-lang',L)}catch(x){}fill();return}
+ if(e.target.closest('[data-go3d]')){window.scrollTo({top:0,behavior:'smooth'})}
+ const c=e.target.closest('.cats a');if(c){document.querySelectorAll('.cats a').forEach(a=>a.classList.toggle('on',a===c))}
+});
+$('#q').addEventListener('input',render);
+const st=$('#strip');$('#prev').addEventListener('click',()=>st.scrollBy({left:-st.clientWidth*.8,behavior:'smooth'}));$('#next').addEventListener('click',()=>st.scrollBy({left:st.clientWidth*.8,behavior:'smooth'}));
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;if(e.key==='ArrowRight'&&document.activeElement.closest('#como'))st.scrollBy({left:200,behavior:'smooth'});if(e.key==='ArrowLeft'&&document.activeElement.closest('#como'))st.scrollBy({left:-200,behavior:'smooth'})});
+fill();
+}
+</script>
+</body>
+</html>
