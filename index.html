@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pan de Barrio · Menú</title>
-<meta name="claude:search" content="Menú digital de demostración para una hamburguesería ficticia, pensado para abrirse con el código QR de la mesa. El platillo estrella se ve en 3D, se puede girar y muestra su tamaño real, con la sesión de fotos del escaneo. Tiene categorías, buscador, porciones, precios en pesos y cambio a inglés.">
+<meta name="claude:search" content="Menú digital de demostración para una hamburguesería ficticia, pensado para abrirse con el código QR de la mesa. Arriba muestra un objeto de prueba en 3D hecho con fotos de celular, que se puede girar, medir y ver en la mesa con la cámara, junto con las fotos usadas. Tiene categorías, buscador, porciones, precios en pesos y cambio a inglés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: antojo directo, de barrio, cálido pero claro como menú de mostrador
    IDEA: el letrero pintado a mano de una hamburguesería y su papel de envoltura
-   PICTURE: la hamburguesa escaneada en 3D, grande, girando sobre el rojo del local
+   PICTURE: el objeto modelado en 3D, grande, girando sobre el rojo del local
    COLOUR and TYPE: rojo jitomate de fondo, amarillo ajonjolí de acento, tinta café oscuro; Anton + Figtree
    LAYOUT: cabecera roja a todo lo ancho con el 3D, menú en una columna clara tipo carta, precios colgando a la derecha */
 :root{color-scheme:light dark;--bg:light-dark(#fffaf2,#17110d);--ink:light-dark(#2a1a12,#f6ece2);--mut:light-dark(#7a6253,#b9a493);--line:light-dark(#eadcca,#3a2b22);--card:light-dark(#fff,#211812);--red:#c8341f;--yel:#ffc93c}
@@ -56,15 +56,15 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
    <div class="lang" role="group" aria-label="Idioma"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div></div>
   <div class="hgrid">
    <div class="copy">
-    <h1 data-t="star">La Clásica de la casa</h1>
+    <h1 data-t="star">Prueba 3D: cubo 2×2</h1>
     <p data-t="starDesc">Carne de res a la parrilla, queso amarillo, lechuga, cebolla morada y aderezo de la casa en pan con ajonjolí. Gírala con el dedo y mira su tamaño real antes de pedir.</p>
-    <span class="price">$145</span> <span data-t="portion" style="margin-left:8px">Porción: 1 hamburguesa, 180 g de carne</span>
+    <span class="price" data-t="tag3d">Hecho con 7 fotos</span> <span data-t="portion" style="margin-left:8px">Medida aproximada: 5 cm por lado</span>
     <p class="demo" style="color:#ffe9d6" data-t="demo">Restaurante ficticio de demostración. Precios de ejemplo, IVA incluido.</p>
    </div>
    <div class="stage">
-    <model-viewer id="mv" alt="Hamburguesa escaneada en 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="30deg 70deg 0.38m" min-camera-orbit="auto 10deg 0.18m" max-camera-orbit="auto 95deg 0.6m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
-     <button slot="hotspot-w" class="hs" data-position="0 0.004 0.074" data-normal="0 0 1" hidden>13 cm ⟷</button>
-     <button slot="hotspot-h" class="hs" data-position="0.07 0.035 0" data-normal="1 0 0" hidden>7 cm ↕</button>
+    <model-viewer id="mv" alt="Cubo 2×2 modelado en 3D a partir de fotos" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="20deg" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="35deg 65deg 0.2m" min-camera-orbit="auto 5deg 0.1m" max-camera-orbit="auto 100deg 0.4m" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
+     <button slot="hotspot-w" class="hs" data-position="0 0.002 0.027" data-normal="0 0 1" hidden>≈5 cm ⟷</button>
+     <button slot="hotspot-h" class="hs" data-position="0.027 0.025 0" data-normal="1 0 0" hidden>≈5 cm ↕</button>
      <button slot="ar-button" style="display:none"></button>
     </model-viewer>
     <span class="hint" data-t="hint">Arrastra para girar · pellizca para acercar</span>
@@ -125,7 +125,7 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
 </style>
 <section class="band how" id="como">
  <div class="wrap">
-  <h2 data-t="howT">Así se hizo la hamburguesa en 3D</h2>
+  <h2 data-t="howT">Así se hizo el cubo en 3D</h2>
   <p data-t="howP">Un escáner rodea el platillo y toma fotos desde todos los ángulos. Un programa une esas fotos en un modelo 3D con la textura real de la comida. Estas son 16 vistas de referencia del escaneo:</p>
   <div class="sbtn"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
   <div class="strip" id="strip"></div>
@@ -134,21 +134,20 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
    <div><b data-t="s2">2 · Reconstruir</b><span data-t="s2p">El software calcula la forma y "pinta" el modelo con las mismas fotos.</span></div>
    <div><b data-t="s3">3 · Publicar</b><span data-t="s3p">Se aligera el modelo (este pesa 1 MB) y se sube al menú del QR.</span></div>
   </div>
-  <div class="tex"><img src="fotos/textura.jpg" alt="Textura desplegada del escaneo" loading="lazy">
+  <div class="tex"><img src="fotos-cubo/textura.jpg" alt="Las seis caras del cubo enderezadas" loading="lazy">
    <p data-t="texP">Esta es la "piel" del modelo: las fotos del platillo desplegadas como un mapa. El visor la envuelve sobre la forma 3D.</p></div>
-  <p class="demo" style="margin-top:24px">Modelo 3D y vistas: hamburger_049 del conjunto OmniObject3D (Wu et al., CVPR 2023), licencia CC BY 4.0, convertido a GLB para web.</p>
+  <p class="demo" style="margin-top:24px">Modelo 3D armado a partir de fotos propias. La medida es aproximada.</p>
  </div>
 </section>
 
-<script src="modelo.js"></script>
 <script>
 {
-const T={es:{star:'La Clásica de la casa',starDesc:'Carne de res a la parrilla, queso amarillo, lechuga, cebolla morada y aderezo de la casa en pan con ajonjolí. Gírala con el dedo y mira su tamaño real antes de pedir.',portion:'Porción: 1 hamburguesa, 180 g de carne',demo:'Restaurante ficticio de demostración. Precios de ejemplo, IVA incluido.',hint:'Arrastra para girar · pellizca para acercar',size:'Ver tamaño real',sizeOff:'Ocultar medidas',ar:'Verla en mi mesa',arNo:'La vista con cámara se activa en el sitio publicado en el dominio del restaurante (iPhone y Android). En esta vista previa el navegador no permite usar la cámara.',search:'Buscar…',see3d:'Ver en 3D',none:'No encontramos ese platillo.',legal:'Precios en pesos mexicanos con IVA incluido. Platillos y precios de ejemplo para la demostración.',howT:'Así se hizo la hamburguesa en 3D',howP:'Un escáner rodea el platillo y toma fotos desde todos los ángulos. Un programa une esas fotos en un modelo 3D con la textura real de la comida. Estas son 16 vistas de referencia del escaneo:',s1:'1 · Fotografiar',s1p:'Decenas de fotos alrededor del plato, con luz pareja y sin reflejos.',s2:'2 · Reconstruir',s2p:'El software calcula la forma y "pinta" el modelo con las mismas fotos.',s3:'3 · Publicar',s3p:'Se aligera el modelo (este pesa 1 MB) y se sube al menú del QR.',texP:'Esta es la "piel" del modelo: las fotos del platillo desplegadas como un mapa. El visor la envuelve sobre la forma 3D.',view:'Vista',star3:'En 3D',spicy:'Picante',veg:'Vegetariano',fav:'Favorito'},
-en:{star:'The House Classic',starDesc:'Grilled beef patty, American cheese, lettuce, red onion and house sauce on a sesame bun. Spin it with your finger and see its real size before you order.',portion:'Portion: 1 burger, 180 g patty',demo:'Fictional demo restaurant. Sample prices, tax included.',hint:'Drag to spin · pinch to zoom',size:'Show real size',sizeOff:'Hide size',ar:'See it on my table',arNo:'The camera view turns on in the version published on the restaurant\'s own domain (iPhone and Android). This preview\'s browser does not allow camera access.',search:'Search…',see3d:'View in 3D',none:'No dish matches that search.',legal:'Prices in Mexican pesos, tax included. Sample dishes and prices for this demo.',howT:'How the 3D burger was made',howP:'A scanner circles the dish and takes photos from every angle. Software stitches them into a 3D model with the food\'s real texture. These are 16 reference views of the scan:',s1:'1 · Photograph',s1p:'Dozens of photos around the plate, with even light and no glare.',s2:'2 · Rebuild',s2p:'Software works out the shape and "paints" it with the same photos.',s3:'3 · Publish',s3p:'The model is slimmed down (this one is 1 MB) and added to the QR menu.',texP:'This is the model\'s "skin": the dish\'s photos unfolded like a map. The viewer wraps it around the 3D shape.',view:'View',star3:'In 3D',spicy:'Spicy',veg:'Vegetarian',fav:'Favorite'}};
+const T={es:{star:'Prueba 3D: cubo 2×2',starDesc:'Este modelo se armó con 7 fotos tomadas con celular. Gíralo con el dedo, mira su tamaño real o ponlo sobre tu mesa con la cámara. Así se verían los platillos estrella del menú.',portion:'Medida aproximada: 5 cm por lado',tag3d:'Hecho con 7 fotos',demo:'Restaurante ficticio de demostración. Precios de ejemplo, IVA incluido.',hint:'Arrastra para girar · pellizca para acercar',size:'Ver tamaño real',sizeOff:'Ocultar medidas',ar:'Verla en mi mesa',arNo:'La vista con cámara se activa en el sitio publicado en el dominio del restaurante (iPhone y Android). En esta vista previa el navegador no permite usar la cámara.',search:'Buscar…',see3d:'Ver en 3D',none:'No encontramos ese platillo.',legal:'Precios en pesos mexicanos con IVA incluido. Platillos y precios de ejemplo para la demostración.',howT:'Así se hizo el cubo en 3D',howP:'Se tomaron 7 fotos con celular: una de frente por cada cara y algunas en diagonal para saber cómo se acomodan. Cada cara se recortó y enderezó, y se "pegó" sobre un cubo 3D con esquinas redondeadas. Estas son las fotos originales:',s1:'1 · Fotografiar',s1p:'Una foto de frente por cada cara, con luz pareja, y unas en diagonal.',s2:'2 · Reconstruir',s2p:'Cada cara se recorta y se endereza; luego se envuelve sobre la forma 3D.',s3:'3 · Publicar',s3p:'El modelo pesa medio MB y se sube al menú del QR.',texP:'Esta es la "piel" del modelo: las 6 caras enderezadas en un solo mapa. La cara blanca de abajo no salía en las fotos, así que se recreó a partir de la amarilla.',view:'Foto',star3:'En 3D',spicy:'Picante',veg:'Vegetariano',fav:'Favorito'},
+en:{star:'3D test: 2×2 cube',starDesc:'This model was built from 7 phone photos. Spin it with your finger, check its real size or place it on your table with the camera. This is how the menu\'s star dishes would look.',portion:'Approximate size: 5 cm per side',tag3d:'Made from 7 photos',demo:'Fictional demo restaurant. Sample prices, tax included.',hint:'Drag to spin · pinch to zoom',size:'Show real size',sizeOff:'Hide size',ar:'See it on my table',arNo:'The camera view turns on in the version published on the restaurant\'s own domain (iPhone and Android). This preview\'s browser does not allow camera access.',search:'Search…',see3d:'View in 3D',none:'No dish matches that search.',legal:'Prices in Mexican pesos, tax included. Sample dishes and prices for this demo.',howT:'How the 3D cube was made',howP:'Seven phone photos were taken: one straight-on shot per face plus a few diagonal ones to see how they fit together. Each face was cropped, straightened and wrapped around a rounded 3D cube. These are the original photos:',s1:'1 · Photograph',s1p:'One straight-on photo per face in even light, plus a few diagonal ones.',s2:'2 · Rebuild',s2p:'Each face is cropped and straightened, then wrapped around the 3D shape.',s3:'3 · Publish',s3p:'The model weighs half a MB and is added to the QR menu.',texP:'This is the model\'s "skin": the 6 straightened faces in one map. The white bottom face wasn\'t in the photos, so it was recreated from the yellow one.',view:'Photo',star3:'In 3D',spicy:'Spicy',veg:'Vegetarian',fav:'Favorite'}};
 
 const M=[
 {id:'burgers',es:'Hamburguesas',en:'Burgers',items:[
- {es:['La Clásica de la casa','Res a la parrilla, queso amarillo, lechuga, cebolla morada, aderezo de la casa.'],en:['The House Classic','Grilled beef, American cheese, lettuce, red onion, house sauce.'],p:145,g:'180 g',t:['fav'],d3:1},
+ {es:['La Clásica de la casa','Res a la parrilla, queso amarillo, lechuga, cebolla morada, aderezo de la casa.'],en:['The House Classic','Grilled beef, American cheese, lettuce, red onion, house sauce.'],p:145,g:'180 g',t:['fav']},
  {es:['Doble Barrio','Dos carnes, doble queso, tocino y pepinillos.'],en:['Double Barrio','Two patties, double cheese, bacon and pickles.'],p:189,g:'2 × 150 g',t:[]},
  {es:['La Chipotlera','Res, queso manchego, aguacate y mayonesa de chipotle.'],en:['Chipotle Burger','Beef, manchego cheese, avocado and chipotle mayo.'],p:165,g:'180 g',t:['spicy']},
  {es:['Portobello','Hongo portobello asado, queso de cabra y arúgula.'],en:['Portobello','Grilled portobello, goat cheese and arugula.'],p:149,g:'1 hongo grande',t:['veg']},
@@ -176,7 +175,7 @@ function fill(){
  $('#q').placeholder=T[L].search;$('#q').setAttribute('aria-label',T[L].search);
  $('#cats').innerHTML=M.map((c,i)=>`<a href="#${c.id}" class="${i?'':'on'}">${c[L]}</a>`).join('');
  render();
- $('#strip').innerHTML=Array.from({length:16},(_,i)=>`<figure><img src="fotos/vista-${String(i).padStart(3,'0')}.webp" alt="${T[L].view} ${i+1}" loading="lazy" width="210" height="210"><figcaption>${T[L].view} ${i+1} / 16</figcaption></figure>`).join('');
+ $('#strip').innerHTML=Array.from({length:7},(_,i)=>`<figure><img src="fotos-cubo/foto-${i+1}.webp" alt="${T[L].view} ${i+1}" loading="lazy" width="210" height="210"><figcaption>${T[L].view} ${i+1} / 7</figcaption></figure>`).join('');
 }
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function render(){
@@ -188,7 +187,7 @@ function render(){
  $('#menu').innerHTML=n?html:`<p class="none">${T[L].none}</p>`;
 }
 const mv=$('#mv');
-try{if(window.HAMBURGUESA_GLB){const bin=Uint8Array.from(atob(window.HAMBURGUESA_GLB),c=>c.charCodeAt(0));mv.src=URL.createObjectURL(new Blob([bin],{type:'model/gltf-binary'}))}else mv.src='hamburguesa.glb'}catch(e){mv.src='hamburguesa.glb'}
+try{if(window.HAMBURGUESA_GLB){const bin=Uint8Array.from(atob(window.HAMBURGUESA_GLB),c=>c.charCodeAt(0));mv.src=URL.createObjectURL(new Blob([bin],{type:'model/gltf-binary'}))}else mv.src='cubo.glb'}catch(e){mv.src='cubo.glb'}
 $('#bSize').addEventListener('click',e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);b.textContent=on?T[L].sizeOff:T[L].size;
  mv.querySelectorAll('.hs').forEach(h=>h.hidden=!on);if(on){mv.autoRotate=false;mv.cameraOrbit='20deg 75deg 0.34m'}else mv.autoRotate=true});
 $('#bAr').addEventListener('click',()=>{if(mv.canActivateAR){mv.activateAR()}else{$('#arnote').hidden=false}});
